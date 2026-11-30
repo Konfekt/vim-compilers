@@ -10,8 +10,8 @@ let current_compiler = 'bandit'
 let s:save_cpo = &cpo
 set cpo-=C
 
-let &l:makeprg = 'bandit -r .'
-let &l:errorformat = '%E>> Issue: %m,%+CLocation: %f:%l:%c,%-Z%\s%#'
+let &l:makeprg = 'bandit --quiet --format custom --msg-template "{relpath}:{line}: [{test_id}:{severity}] {msg}" -r .'
+let &l:errorformat = '%f:%l: %m,%-G%.%#'
 
 silent CompilerSet makeprg
 silent CompilerSet errorformat
