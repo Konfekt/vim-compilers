@@ -28,3 +28,6 @@ silent CompilerSet errorformat=%A\ \ File\ \"%f\"\\\,\ line\ %l\\\,%m,
       \%-C%p^,
       \%Z%m,
       \%-G%.%#
+
+let &cpo = s:cpo_save
+unlet s:cpo_save
