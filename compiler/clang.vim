@@ -10,6 +10,9 @@ if exists("current_compiler")
 endif
 let current_compiler = "clang"
 
+let s:cpo_save = &cpo
+set cpo&vim
+
 " formatting variations documented at
 " https://clang.llvm.org/docs/UsersManual.html#formatting-of-diagnostics
 "
@@ -22,16 +25,12 @@ let current_compiler = "clang"
 " which used recursive Makefiles.
 
 silent CompilerSet errorformat=
-	\%f:%l%c:{%*[^}]}{%*[^}]}:\ %trror:\ %m,
-	\%f:%l%c:{%*[^}]}{%*[^}]}:\ %tarning:\ %m,
-	\%f:%l:%c:\ %trror:\ %m,
-	\%f:%l:%c:\ %tarning:\ %m,
-	\%f(%l,%c)\ :\ %trror:\ %m,
-	\%f(%l,%c)\ :\ %tarning:\ %m,
-	\%f\ +%l%c:\ %trror:\ %m,
-	\%f\ +%l%c:\ %tarning:\ %m,
-	\%f:%l:\ %trror:\ %m,
-	\%f:%l:\ %tarning:\ %m,
+	\%f:%l:%c:\ fatal\ %trror:\ %m,
+	\%f:%l:%c:{%.%#}:\ %t%*[a-z]:\ %m,
+	\%f:%l:%c:\ %t%*[a-z]:\ %m,
+	\%f(%l\\,%c)%\\s%#:\ %t%*[a-z]:\ %m,
+	\%f\ +%l:%c:\ %t%*[a-z]:\ %m,
+	\%f:%l:\ %t%*[a-z]:\ %m,
 	\%D%*\\a[%*\\d]:\ Entering\ directory\ %*[`']%f',
 	\%D%*\\a:\ Entering\ directory\ %*[`']%f',
 	\%X%*\\a[%*\\d]:\ Leaving\ directory\ %*[`']%f',
@@ -39,3 +38,6 @@ silent CompilerSet errorformat=
 	\%DMaking\ %*\\a\ in\ %f
 
 silent CompilerSet makeprg=make
+
+let &cpo = s:cpo_save
+unlet s:cpo_save
