@@ -6,8 +6,13 @@ let current_compiler = "markdownlint"
 let s:cpo_save = &cpo
 set cpo&vim
 
-silent CompilerSet makeprg=markdownlint\ --config\ $XDG_CONFIG_HOME/markdownlint
-silent CompilerSet errorformat=%f:%l:%c\ MD0%n/%m,%f:%l\ MD0%n/%m,%-G%.%#
+let s:config = (empty($XDG_CONFIG_HOME) ? $HOME . '/.config' : $XDG_CONFIG_HOME) . '/markdownlint'
+exe 'CompilerSet makeprg=' .. escape('markdownlint' ..
+      \ (filereadable(s:config) ? ' --config ' .. shellescape(s:config) : ''), ' \|"')
+CompilerSet errorformat=
+      \%f:%l:%c\ %t%*[a-z]\ MD%n/%m,%f:%l\ %t%*[a-z]\ MD%n/%m,
+      \%f:%l:%c\ MD%n/%m,%f:%l\ MD%n/%m,
+      \%-G%.%#
 
 let &cpo = s:cpo_save
 unlet s:cpo_save
