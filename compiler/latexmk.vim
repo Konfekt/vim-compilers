@@ -9,6 +9,7 @@ let current_compiler = 'latexmk'
 
 " Note: The errorformat assumes we're using the -file-line-error with
 "       [pdf]latex. For more info, see |errorformat-LaTeX|.
+CompilerSet makeprg=latexmk\ -pdf\ -interaction=nonstopmode\ -file-line-error
 
 " Push file to file stack
 CompilerSet errorformat=%-P**%f
