@@ -10,7 +10,7 @@ let s:cpo_save = &cpo
 set cpo&vim
 
 let &l:makeprg = 'pgsanity'
-let errorformat =
+let &l:errorformat =
       \ '%Eline %l: %tRROR: %m,' .
       \ '%C %m'
 
