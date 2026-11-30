@@ -25,7 +25,7 @@ silent CompilerSet makeprg
 " 	    \ . '%-G\\s%#'
 
 silent CompilerSet errorformat=%f:%l\ %m,
-      \sql-lint\ was\ unable\ to\ lint\ the\ following query\ %s,
+      \sql-lint\ was\ unable\ to\ lint\ the\ following\ query\ %s,
       \%-G%.%#
 
 let &cpo = s:cpo_save
