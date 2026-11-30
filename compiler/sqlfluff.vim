@@ -9,11 +9,8 @@ let current_compiler = "sqlfluff"
 let s:cpo_save = &cpo
 set cpo&vim
 
-let &l:makeprg = 'sqlfluff lint --ignore parsing'
-let &l:errorformat =
-      \ '%WL: %l \| P: %c \| %m,' .
-      \ '%+C | %m' .
-      \ '%-G%.%#'
+let &l:makeprg = 'sqlfluff lint --ignore parsing --format github-annotation-native'
+let &l:errorformat = '::%t%*[a-z] title=SQLFluff\,file=%f\,line=%l\,col=%c%.%#::%m,%-G%.%#'
 
 silent CompilerSet makeprg
 silent CompilerSet errorformat
