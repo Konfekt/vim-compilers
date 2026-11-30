@@ -8,8 +8,7 @@ set cpo-=C
 
 let &l:makeprg = 'tflint --format compact'
 
-setlocal errorformat=%f:%l:%c:\ %tarning\ -\ %m
-setlocal errorformat+=%f:%l:%c:\ %trror\ -\ %m
+setlocal errorformat=%f:%l:%c:\ %t%*[a-z]\ -\ %m,%-G%.%#
 
 silent CompilerSet makeprg
 silent CompilerSet errorformat
