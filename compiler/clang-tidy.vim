@@ -7,24 +7,7 @@ let s:cpo_save = &cpo
 set cpo-=C
 
 CompilerSet makeprg=clang-tidy\ -quiet
-CompilerSet errorformat=%f:%l:%c:\ %t%s:\ %m
-" CompilerSet errorformat=
-" 	\%f:%l%c:{%*[^}]}{%*[^}]}:\ %trror:\ %m,
-" 	\%f:%l%c:{%*[^}]}{%*[^}]}:\ %tarning:\ %m,
-" 	\%f:%l:%c:\ %trror:\ %m,
-" 	\%f:%l:%c:\ %tarning:\ %m,
-" 	\%f(%l,%c)\ :\ %trror:\ %m,
-" 	\%f(%l,%c)\ :\ %tarning:\ %m,
-" 	\%f\ +%l%c:\ %trror:\ %m,
-" 	\%f\ +%l%c:\ %tarning:\ %m,
-" 	\%f:%l:\ %trror:\ %m,
-" 	\%f:%l:\ %tarning:\ %m,
-" 	\%D%*\\a[%*\\d]:\ Entering\ directory\ %*[`']%f',
-" 	\%D%*\\a:\ Entering\ directory\ %*[`']%f',
-" 	\%X%*\\a[%*\\d]:\ Leaving\ directory\ %*[`']%f',
-" 	\%X%*\\a:\ Leaving\ directory\ %*[`']%f',
-" 	\%DMaking\ %*\\a\ in\ %f
-
+CompilerSet errorformat=%f:%l:%c:\ fatal\ %trror:\ %m,%f:%l:%c:\ %trror:\ %m,%f:%l:%c:\ %tarning:\ %m,%f:%l:%c:\ %tote:\ %m,%-G%.%#
 
 let &cpo = s:cpo_save
 unlet s:cpo_save
