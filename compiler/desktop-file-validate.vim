@@ -1,5 +1,5 @@
-if exists("b:current_compiler") | finish | endif
-let b:current_compiler = "desktop-file-validate"
+if exists("current_compiler") | finish | endif
+let current_compiler = "desktop-file-validate"
 
 let s:cpo_save = &cpo
 set cpo&vim
