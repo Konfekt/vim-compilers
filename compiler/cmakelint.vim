@@ -15,7 +15,7 @@ let s:cpo_save = &cpo
 set cpo&vim
 
 CompilerSet makeprg=cmakelint
-CompilerSet errorformat="%f",\ line\ %l:\ %m
+CompilerSet errorformat=%f:%l:\ %m,%-G%.%#
 
 let &cpo = s:cpo_save
 unlet s:cpo_save
