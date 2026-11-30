@@ -14,10 +14,7 @@ set cpo-=C
 
 let &l:makeprg = 'hadolint --no-color %'
 
-setlocal errorformat=%f:%l\ DL%n\ %trror:\ %m
-setlocal errorformat+=%f:%l\ DL%n\ %tarning:\ %m
-setlocal errorformat+=%f:%l\ SC%n\ %trror:\ %m
-setlocal errorformat+=%f:%l\ SC%n\ %tarning:\ %m
+setlocal errorformat=%f:%l\ %*[A-Z]%n\ %t%*[a-z]:\ %m
 
 silent CompilerSet makeprg
 silent CompilerSet errorformat
