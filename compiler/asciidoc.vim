@@ -8,8 +8,8 @@
 " binary, for any purpose, commercial or non-commercial, and by any
 " means.
 
-if exists("b:current_compiler") | finish | endif
-let b:current_compiler = "asciidoc"
+if exists("current_compiler") | finish | endif
+let current_compiler = "asciidoc"
 
 let s:cpo_save = &cpo
 set cpo&vim
