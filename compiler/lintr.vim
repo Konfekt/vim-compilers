@@ -27,11 +27,12 @@ set cpo&vim
 
 let &l:makeprg = 'Rscript --slave --no-restore --no-save -e '
   \ . shellescape('suppressPackageStartupMessages(library(lintr));'
-  \ . ' lint(cache = FALSE, commandArgs(TRUE), default_linters)')
+  \ . ' lint(commandArgs(TRUE), cache = FALSE)')
 let &l:errorformat =
   \ '%W%f:%l:%c: style: %m,' .
   \ '%W%f:%l:%c: warning: %m,' .
-  \ '%E%f:%l:%c: error: %m,'
+  \ '%E%f:%l:%c: error: %m,' .
+  \ '%-G%.%#'
 silent CompilerSet makeprg
 " CompilerSet errorformat="%f",\ line\ %l:\ %m
 silent CompilerSet errorformat
