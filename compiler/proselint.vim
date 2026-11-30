@@ -14,8 +14,8 @@ let current_compiler = "proselint"
 let s:cpo_save = &cpo
 set cpo&vim
 
-CompilerSet makeprg=proselint
-CompilerSet errorformat=%f:%l:%c:\ %m
+CompilerSet makeprg=proselint\ check\ --output-format\ compact
+CompilerSet errorformat=%f:%l:%c:\ %m,%-G%.%#
 
 let &cpo = s:cpo_save
 unlet s:cpo_save
